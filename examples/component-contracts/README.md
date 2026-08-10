@@ -1,9 +1,8 @@
-# Component Contract Examples
+# Supplemental Component Contract Example
 
-These examples are simplified public-safe snippets that show typed props,
-slot APIs, variants, states, and token-backed class or CSS-variable patterns.
+The runnable Coastal Spot Card is the canonical component contract in this
+repository. Inspect its [source](../../src/components/coastal-spot-card/CoastalSpotCard.tsx)
+and [tests](../../src/components/coastal-spot-card/CoastalSpotCard.test.tsx).
 
-Files:
-
-- `slot-api-component.example.tsx`
-- `product-card-contract.example.tsx`
+`slot-api-component.example.tsx` remains as a small, non-competing illustration
+of a generic slot API that is outside the card-to-detail slice.

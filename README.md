@@ -1,91 +1,103 @@
 # CoastKey Interface System
 
-CoastKey Interface System is a curated public source snapshot and technical
-showcase for the CoastKey portfolio case.
+A standalone React and TypeScript example of a marketplace discovery card that
+opens a matching detail experience. It is a public-safe adaptation of a real
+interface-system pattern, not a copy of a production application.
 
-It explains how a product interface system can be split into a Product UI Kit,
-Product Components, Component Blocks, Product Page Layouts, runtime adapters,
-reference surfaces, and validation gates.
+The repository is intentionally small but complete: local fixtures pass through
+typed adapters into a reusable Coastal Spot Card, a card-grid block, and a
+responsive detail-page layout. The favorite interaction, empty and single-item
+states, direct detail URLs, offer availability, and same-family recommendations
+all run locally.
 
-## What This Repository Is
+![Coastal Spot Card family](docs/media/coastal-spot-card-overview.png)
 
-- A public technical showcase for a portfolio case.
-- A curated architecture package, not a copied working repository.
-- A set of selected documents, diagrams, and simplified examples.
-- A review surface for interface-system thinking, runtime data boundaries, and
-  component contract patterns.
+![Blue Harbor Club detail route](docs/media/coastal-spot-detail.png)
 
-## What This Repository Is Not
+## Run it
 
-- Not a production codebase.
-- Not a commercial SaaS product.
-- Not a full open-source release.
-- Not a mirror of the private working monorepo.
-- Not the full Live Demo source.
-- Not the internal AI or AgentOS workflow.
+Requirements: Node `24.18.0` and Corepack.
 
-The examples are selected source excerpts and simplified public-safe examples.
-They are meant to explain the architecture, not to run the full product.
-
-## What To Inspect First
-
-1. [Interface System Architecture](docs/02-interface-system-architecture.md)
-2. [Runtime Data Flow](docs/03-runtime-data-flow.md)
-3. [Layout Contracts and Slots](docs/04-layout-contracts-and-slots.md)
-4. [Component Contracts](docs/05-component-contracts.md)
-5. [Reference Surfaces and Validation](docs/06-reference-surfaces-and-validation.md)
-6. [AI-assisted Workflow Example](docs/08-ai-assisted-workflow-example.md)
-7. [Public Evidence Map](docs/10-public-evidence-map.md)
-
-## Related Links
-
-This repository connects the public technical explanation with the current
-portfolio surfaces:
-
-- [CoastKey portfolio case](https://zemgraphics.ru/cases/coastal-marketplace/)
-- [CoastKey Showcase](https://showcase.zemgraphics.ru/)
-- [CoastKey Live Demo](https://coastkey.zemgraphics.ru/)
-
-## Ten-Minute Tour
-
-1. Start with the [portfolio case](https://zemgraphics.ru/cases/coastal-marketplace/)
-   for product context, visual evidence, and embedded previews.
-2. Open the [Live Demo](https://coastkey.zemgraphics.ru/?screen=search-catalog)
-   to inspect a runtime journey from discovery to detail and booking.
-3. Open the [Showcase](https://showcase.zemgraphics.ru/) to inspect the Product
-   UI Kit, Product Components, Component Blocks, and Product Page Layouts.
-4. Return here for the architecture behind the public surfaces, then use the
-   [public evidence map](docs/10-public-evidence-map.md) to connect each
-   concept to a live inspection route and a simplified example.
-
-The public case carries the screenshots and embedded product previews. This
-repository deliberately stays code-and-documentation focused.
-
-## Architecture In One Minute
-
-```mermaid
-flowchart TD
-  A["Portfolio Case"] --> B["Live Demo"]
-  B --> C["Runtime Adapters"]
-  C --> D["Product Page Layouts"]
-  D --> E["Slots"]
-  E --> F["Product Components"]
-  F --> G["Product UI Kit"]
-  G --> H["Tokens"]
-  F --> I["Reference / Showcase"]
-  I --> J["Validation"]
-  C --> J
+```shell
+corepack pnpm install --frozen-lockfile
+corepack pnpm verify
+corepack pnpm dev
 ```
 
-## Public / Private Boundary
+Open `http://127.0.0.1:5173/` after the development server starts.
 
-This repository includes public-safe architecture descriptions, selected
-examples, diagrams, and review checklists.
+Useful local routes:
 
-It excludes private working docs, source data, generated runtime JSON, prompts,
-skills, routers, backlog state, deployment details, private media assets,
-private Figma links, and internal workflow history.
+- `/` — component-family overview and explicit grid states;
+- `/spots/blue-harbor-club` — full media, price, available and sold-out offers;
+- `/spots/solstice-beach-house` — long-content and no-card-price state;
+- `/spots/tide-and-table` — media-free fallback state.
 
-See [Public / Private Boundary](docs/09-public-private-boundary.md) and
-[Public Safety Audit](PUBLIC-SAFETY-AUDIT.md) for the current publication
-state.
+## What to inspect
+
+```text
+public-safe fixture
+  -> list/detail adapter
+    -> typed view model
+      -> Coastal Spot Card / Card Grid
+        -> Coastal Spot Detail Page Layout
+```
+
+| Owner | Responsibility | Entry point |
+| --- | --- | --- |
+| Domain and fixtures | Public-safe data contract and fictional records | [`src/domain/coastal-spot.ts`](src/domain/coastal-spot.ts), [`src/fixtures/coastal-spots.fixture.ts`](src/fixtures/coastal-spots.fixture.ts) |
+| Runtime adaptation | Maps domain records to display-ready card and detail props | [`src/adapters/`](src/adapters) |
+| Product component | Card anatomy, supported content states, favorite affordance, media fallback | [`src/components/coastal-spot-card/CoastalSpotCard.tsx`](src/components/coastal-spot-card/CoastalSpotCard.tsx) |
+| Component block | Empty, single, and collection composition | [`src/blocks/CoastalSpotCardGrid.tsx`](src/blocks/CoastalSpotCardGrid.tsx) |
+| Page layout | Hero, local navigation, content/decision split, offers, location, recommendations | [`src/layouts/CoastalSpotDetailPageLayout.tsx`](src/layouts/CoastalSpotDetailPageLayout.tsx) |
+| App consumer | History routing, favorite state, page selection | [`src/App.tsx`](src/App.tsx) |
+
+Reusable visible units do not import fixture data. Availability belongs to
+individual offers on the detail page; the discovery card does not invent a
+venue-wide status. Navigation links and the favorite button are siblings, so
+the card contains no nested interactive controls.
+
+## Validation
+
+`corepack pnpm verify` runs:
+
+1. strict TypeScript checking;
+2. component, adapter, grid-state, and card-to-detail route tests;
+3. a production Vite build;
+4. repository-relative Markdown link validation;
+5. public-safety checks for sensitive filenames, local paths, workspace
+   dependencies, private package/repository references, private design links,
+   key material, conflict markers, internal task paths, and tracked build output.
+
+The TypeScript project includes both the runnable `src` tree and retained
+supplemental examples, so illustrative code cannot bypass type validation.
+
+See [Reference Surfaces and Validation](docs/06-reference-surfaces-and-validation.md)
+and the [Public Safety Audit](PUBLIC-SAFETY-AUDIT.md).
+
+## Public evidence and boundaries
+
+Last source-backed review: 2026-08-10.
+
+- [Portfolio case](https://zemgraphics.ru/cases/coastal-marketplace/) — product
+  story and selected visual evidence.
+- [Live Demo](https://coastkey.zemgraphics.ru/) — current public product-runtime
+  behavior; it is not imported by this example.
+- [Showcase](https://showcase.zemgraphics.ru/) — current public component and
+  layout inspection surfaces; it is not a dependency of this example.
+
+The implementation contains original public-safe illustrations and fictional
+fixtures. It excludes production source data, generated runtime data, private
+assets, unpublished design links, internal task material, deployment details,
+secrets, and local paths. See [Public / Private Boundary](docs/09-public-private-boundary.md)
+and [Notice](NOTICE.md).
+
+## Documentation tour
+
+1. [Overview](docs/01-overview.md)
+2. [Interface System Architecture](docs/02-interface-system-architecture.md)
+3. [Runtime Data Flow](docs/03-runtime-data-flow.md)
+4. [Layout Contracts](docs/04-layout-contracts-and-slots.md)
+5. [Component Contracts](docs/05-component-contracts.md)
+6. [Reference Surfaces and Validation](docs/06-reference-surfaces-and-validation.md)
+7. [Public Evidence Map](docs/10-public-evidence-map.md)

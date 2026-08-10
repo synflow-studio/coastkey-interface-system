@@ -1,40 +1,31 @@
-# 09 - Public / Private Boundary
+# 09 — Public / Private Boundary
 
-This repository is a curated public technical showcase. It is not a mirror of
-the private working monorepo.
+This repository is a standalone public implementation, not a mirror or package
+consumer of a working product repository.
 
 ## Included
 
-- selected architecture docs;
-- selected simplified source examples;
-- public-safe diagrams;
-- high-level process examples;
-- validation and publishing checklists;
-- technical review checklists.
+- independent React and TypeScript source;
+- fictional typed fixtures;
+- original abstract SVG illustrations;
+- public-safe architecture and contract documentation;
+- tests, build configuration, and validation scripts;
+- selected screenshots only after local review.
 
 ## Excluded
 
-- private monorepo history;
-- full source data;
-- generated runtime JSON;
-- private media assets;
-- backlog;
-- prompts;
-- skills;
-- routers;
-- internal methodology docs in full;
-- deployment config;
-- secrets;
-- internal project details;
-- local machine paths;
-- unpublished Figma links;
-- monetization notes;
-- personal notes;
-- raw scanner findings;
-- task queues and session history.
+- production source records and generated runtime data;
+- private package imports or workspace dependencies;
+- private media and unpublished design links;
+- authentication, payment, booking, map-provider, or deployment configuration;
+- internal task queues, prompts, routing rules, session history, and local tool
+  state;
+- secrets, environment files, machine paths, and raw scanner findings;
+- the complete source or history of any donor product.
 
-## Publication Rule
+## Adaptation rule
 
-If a file or excerpt is ambiguous, exclude it and list it as a manual review
-item. A smaller public showcase is better than a public repository that leaks
-private process or unreleased material.
+Architectural lineage may be explained publicly, but every included file must
+stand alone. Values that are sensitive, private, or unnecessary are replaced
+with fictional data or omitted. A feature that is not implemented here is
+described as absent, not simulated as production-ready.

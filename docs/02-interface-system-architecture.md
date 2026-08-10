@@ -1,49 +1,39 @@
-# 02 - Interface System Architecture
+# 02 — Interface System Architecture
 
-The CoastKey interface system is organized around explicit owner layers. The
-same visual system supports consumer marketplace screens, vendor operations,
-and reference/showcase surfaces without turning each page into its own design
-system.
+The example preserves the same responsibility split that makes a larger product
+interface system maintainable, while keeping every dependency local.
 
-## Layer Model
+```mermaid
+flowchart TD
+  A["Fictional domain fixtures"] --> B["List and detail adapters"]
+  B --> C["Typed view models"]
+  C --> D["Coastal Spot Card"]
+  D --> E["Card Grid block"]
+  C --> F["Detail Page Layout"]
+  E --> G["Reference page consumer"]
+  F --> H["Detail page consumer"]
+  G --> I["Local app runtime"]
+  H --> I
+```
 
-| Layer | Role |
-| --- | --- |
-| `packages/ui` | Neutral shared baseline: product-agnostic mechanics, primitives, and low-level utilities. |
-| `packages/coastkey-product` | Product UI package: Product UI Kit, Product Components, Product Component Blocks, accepted Product Layouts / Product Page Layouts, tokens, and public product APIs. |
-| `packages/coastkey-demo-runtime` | Private non-UI runtime support: source-backed runtime helpers, taxonomy/view-model helpers, session helpers, media maps, and adapter inputs. |
-| `apps/coastkey` | Public Live Demo runtime: screen routing, runtime assembly, URL/session behavior, callbacks, and demo flows. |
-| `apps/coastkey-showcase` | Component/reference showcase: Product Overview, reference surfaces, inspection routes, and registry-style metadata. |
-| `apps/portfolio` | Portfolio surface: case narrative and links to related surfaces. |
+## Owner map
 
-These names describe the original project structure at a high level. This
-public repository does not include the private monorepo or its full source.
+| Layer | Owns | Does not own |
+| --- | --- | --- |
+| Domain | Record and offer shape | Visual anatomy or route behavior |
+| Fixture | Public-safe example values | Production or generated runtime data |
+| Adapter | Projection into display-ready props and local hrefs | Card markup or page placement |
+| Product component | Card anatomy, media fallback, price rendering, favorite affordance | Fixture lookup, History API state, offer availability |
+| Component block | Empty and collection composition | Record transformation |
+| Product page layout | Repeated detail grammar and responsive placement | Route matching or source lookup |
+| App consumer | Navigation and favorite state | Reimplementation of reusable units |
 
-## Product-System Layers
+## Dependency rule
 
-The product interface is split by responsibility:
+Dependencies point from consumers toward reusable owners. The card and layout
+never import `src/fixtures`; both receive prepared props. The two adapters may
+read domain records, but they do not render React. The app selects pages but does
+not duplicate card or layout internals.
 
-- Product UI Kit: product primitives, controls, badges, fields, overlays,
-  feedback, small navigation, state utilities, and token-backed mechanics.
-- Product Components: smaller reusable product units such as cards, rows,
-  selectors, widgets, booking modules, account modules, and operational units.
-- Product Component Blocks: larger reusable sections assembled from Product UI
-  Kit and Product Components.
-- Product Page Layouts: repeated page grammar, rails, slots, responsive
-  structure, block order, content width, and screen-family placement.
-- Runtime adapters / view-models: data projection, route state, session state,
-  permissions/gating, callbacks, media, taxonomy, favorites, and booking state.
-- Reference surfaces: inspection routes and metadata for source-backed review.
-
-Product Components and Product Component Blocks are two granularities of the
-same Product Components layer. They are not unrelated architecture layers.
-
-## Why The Split Matters
-
-Without this split, a screen file can quickly become responsible for layout,
-cards, data projection, routing, callbacks, visual states, and validation at the
-same time. CoastKey avoids that by routing each decision to an owner layer.
-
-Reusable visible units belong in the product package. Runtime apps assemble
-those units and pass prepared props. Reference surfaces inspect the same APIs
-instead of creating a second implementation.
+This is the small-repository equivalent of keeping neutral UI, product UI,
+non-visual runtime support, public runtime, and reference consumers separate.

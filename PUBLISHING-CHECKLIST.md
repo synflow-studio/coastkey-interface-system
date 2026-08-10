@@ -1,32 +1,31 @@
 # Public Update Checklist
 
-The initial public publication is complete. Use this checklist whenever the
-curated public snapshot, its public links, or its reviewed examples change.
+## Source and dependency boundary
 
-## Publication Baseline
+- [ ] The repository installs from its own lockfile with no sibling checkout.
+- [ ] No `workspace:*`, local path, private package, or generated runtime-data dependency exists.
+- [ ] Fixtures and media are fictional, original, licensed, or separately approved.
+- [ ] No private design URL, node ID, capture ID, task material, secret, or environment file is present.
 
-- [x] Public GitHub repository created and linked to the CoastKey case.
-- [x] Public-facing boundaries documented in `NOTICE.md` and
-      `docs/09-public-private-boundary.md`.
-- [x] Visual media remains in the portfolio case unless separately reviewed.
+## Product contract
 
-## Before Every Public Update
+- [ ] Card and layout components receive prepared props rather than fixture imports.
+- [ ] Card links and favorite controls remain non-nested and keyboard accessible.
+- [ ] Offer availability stays at offer/detail level.
+- [ ] Empty, single, multiple, no-media, long-content, optional-price, favorite, direct-route, and not-found behavior remain intentional.
+- [ ] Desktop and compact layouts have been reviewed in a real browser.
 
-- [ ] Review `README.md`, changed `docs/`, and changed `examples/` for a clear
-      public audience.
-- [ ] Confirm the change remains a curated explanation, not a copy of the
-      working monorepo or full product source.
-- [ ] Confirm no source data, generated runtime JSON, private media, prompts,
-      skills, routers, backlog state, deployment configuration, secrets, local
-      paths, or private Figma links are included.
-- [ ] Confirm public links target the current portfolio case, Showcase, and
-      Live Demo.
-- [ ] Keep screenshots and embedded visual previews in the portfolio case
-      unless a separate media review approves an asset for this repository.
-- [ ] Run the public-safety checks and review the diff before publishing.
+## Validation
 
-## After Every Public Update
+- [ ] `corepack pnpm verify` passes on the working copy.
+- [ ] A temporary clean copy installs with `--frozen-lockfile` and passes the same verification.
+- [ ] `git diff --check` passes.
+- [ ] Public links and selected screenshots have been manually reviewed.
+- [ ] `PUBLIC-SAFETY-AUDIT.md` reflects commands actually run and evidence actually observed.
 
-- [ ] Refresh `PUBLIC-SAFETY-AUDIT.md` with the reviewed scope and link set.
-- [ ] Verify the repository landing page and linked public surfaces.
-- [ ] Add a concise commit message that describes the public-facing update.
+## Git and publication
+
+- [ ] Review the full diff and staged file list.
+- [ ] Keep the commit scoped to this repository.
+- [ ] Confirm the target branch and commit message before committing.
+- [ ] Push or deploy only with explicit approval.

@@ -1,65 +1,40 @@
-# 03 - Runtime Data Flow
+# 03 — Runtime Data Flow
 
-CoastKey separates source-backed runtime behavior from reusable product UI.
-Product components do not import source data. They receive prepared props from
-runtime adapters.
+The public app owns only two pieces of session behavior: the current browser
+path and a local set of favorite slugs. Domain data remains immutable.
 
-## Flow
-
-```mermaid
-flowchart LR
-  A["Source data"] --> B["Runtime support"]
-  B --> C["Adapters / projections / view-models"]
-  C --> D["Prepared props"]
-  D --> E["Layouts / slots / components"]
-  E --> F["UI"]
-```
-
-## Ownership
-
-Runtime support owns source-backed helpers, taxonomy, media maps, session
-helpers, and view-model inputs.
-
-Adapters own:
-
-- route and query state;
-- permissions and gating;
-- callbacks;
-- session/demo state;
-- taxonomy and filtering;
-- media resolution;
-- favorites and booking state;
-- mapping source-backed records into display-ready props.
-
-Components own:
-
-- visual anatomy;
-- token-backed styling;
-- variants and states;
-- slots;
-- accessibility and interaction affordances;
-- rendering from prepared props.
-
-## Boundary Rule
-
-Product components should not import raw source data, generated runtime JSON,
-URL state, session state, taxonomy files, map state, or booking state directly.
-
-Allowed:
+## Discovery flow
 
 ```text
-runtime support -> adapter -> prepared props -> product component
+coastalSpots fixture
+  -> toCoastalSpotCardViewModel(record, presentation)
+    -> CoastalSpotCardViewModel
+      -> CoastalSpotCardGrid
+        -> CoastalSpotCard
 ```
 
-Avoid:
+The adapter adds the local detail href and presentation state. It forwards
+optional media and price only when the source record declares them. It does not
+add card availability because availability belongs to offers on the detail
+surface.
+
+## Detail flow
 
 ```text
-product component -> source data or generated runtime JSON
+route slug
+  -> findCoastalSpot(slug)
+    -> toCoastalSpotDetailViewModel(record, collection)
+      -> declared same-family recommendation cards
+        -> CoastalSpotDetailPageLayout
 ```
 
-## Demo Scope
+An unknown slug produces a local not-found page. A known slug resolves only the
+record and related slugs present in the public fixture. No API, map provider,
+auth state, payment, or booking backend is implied.
 
-Auth, account, booking, favorites, moderation, and unavailable-module states
-are represented as demo/session/source-backed UI flows unless a separate
-backend scope is opened. This repository does not claim production backend
-readiness.
+## Interaction flow
+
+Internal links use normal `href` values and progressively enhance same-window
+clicks with the History API. Modified clicks remain browser-native. The favorite
+button updates app-owned state independently of navigation, and the card avoids
+a clickable container so interactive elements are never nested.

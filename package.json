@@ -1,0 +1,37 @@
+{
+  "name": "coastkey-interface-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "pnpm@10.31.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "verify:links": "node scripts/verify-links.mjs",
+    "verify:public-safety": "node scripts/verify-public-safety-regressions.mjs && node scripts/verify-public-safety.mjs",
+    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm verify:links && pnpm verify:public-safety"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^25.1.0",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "jsdom": "^29.1.1",
+    "typescript": "5.9.3",
+    "vite": "^8.0.16",
+    "vitest": "4.1.8"
+  }
+}

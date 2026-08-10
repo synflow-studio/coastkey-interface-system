@@ -24,12 +24,12 @@ export type ReferenceSurfaceMetadata = {
   validation: string[]
 }
 
-export const vendorLayoutReference: ReferenceSurfaceMetadata = {
-  route: "product-vendor-section-layout-reference",
-  title: "Vendor Section Layout",
+export const coastalSpotDetailReference: ReferenceSurfaceMetadata = {
+  route: "/spots/blue-harbor-club",
+  title: "Coastal Spot Detail Page",
   truthMode: "source-backed",
   contractBoundary: "Product Page Layouts",
-  sourceFiles: ["product-package/b2b/vendor-section-layout.tsx"],
-  runtimeConsumers: ["live-demo/vendor-workspace"],
-  validation: ["typecheck", "reference coverage", "responsive review"],
+  sourceFiles: ["src/layouts/CoastalSpotDetailPageLayout.tsx"],
+  runtimeConsumers: ["src/pages/CoastalSpotDetailPage.tsx"],
+  validation: ["typecheck", "component tests", "responsive browser review"],
 }

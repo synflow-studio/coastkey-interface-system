@@ -1,68 +1,38 @@
-# 05 - Component Contracts
+# 05 — Component Contracts
 
-A component contract is more than visual appearance. It defines ownership,
-public API, slots, variants, token mapping, runtime boundary, reference
-coverage, and validation expectations.
+## Coastal Spot Card
 
-## Product UI Kit
+The card receives one `CoastalSpotCardViewModel`, a navigation callback, and an
+optional favorite-state callback. The view model exposes a stable public shape:
 
-The Product UI Kit owns primitives and small/medium interaction units:
+- identity, title, category, location, summary, rating, and review count;
+- optional media and optional price;
+- resolved local href;
+- favorite presentation state.
 
-- buttons and action controls;
-- badges and status indicators;
-- fields, selects, date/range controls, and search controls;
-- overlays and feedback wrappers;
-- small navigation and data-display utilities;
-- state utilities such as empty/loading/error/skeleton surfaces.
+The public slice exposes only the implemented primary presentation. It does not
+advertise donor variants that are not rendered and tested in this repository.
 
-## Product Components
+The card owns visual anatomy, fallback rendering, content clamping, semantic
+labels, and favorite affordance. It does not fetch records, inspect URL state,
+resolve recommendation relationships, or decide offer availability.
 
-Product Components are smaller product-specific units above the UI Kit:
+## Card Grid block
 
-- product cards;
-- offer cards;
-- account modules;
-- booking widgets;
-- data rows;
-- selectors;
-- advisory panels;
-- operational controls.
+`CoastalSpotCardGrid` accepts prepared cards and owns collection composition. An
+empty collection renders a status message; one and many records use the same
+grid and card contracts.
 
-## Product Component Blocks
+## Accessibility contract
 
-Product Component Blocks are larger reusable sections:
+- each card is an `article`;
+- media/title/actions are real links with valid hrefs;
+- the favorite control is a sibling button with `aria-pressed`;
+- links never wrap the favorite control or another link;
+- media has descriptive alternative text; fallback decoration is hidden;
+- focus is visible and touch targets remain usable;
+- one page creates one `main` landmark.
 
-- recommendation rails;
-- search/catalog blocks;
-- detail support sections;
-- hero/media sections;
-- vendor workspace blocks;
-- reservations and calendar blocks.
-
-Product Components and Product Component Blocks are two granularities of the
-same Product Components layer.
-
-## Contract Parts
-
-Useful public contract examples:
-
-- card family contract: stable props, media slots, badge slots, favorite
-  callback, density variants;
-- action/icon contract: `iconSlot` instead of raw icon ownership in runtime;
-- advice panel contract: `bodySlot` and `actionSlot` for flexible guidance;
-- activity panel contract: `bodySlot` for runtime-provided row content;
-- divider contract: a small example of token-backed ownership.
-
-## Public API And Facades
-
-Public APIs should remain stable when owner files are split internally. A
-facade/export path can be a valid boundary when it points to real owner files
-and preserves public imports.
-
-## Token-Backed Styling
-
-Components should use product tokens and semantic CSS variables. Raw visual
-values are not accepted product-system material unless they are documented as
-named primitives or intentional component variables.
-
-See [component examples](../examples/component-contracts/README.md).
+The exact contract is executable in
+[`CoastalSpotCard.test.tsx`](../src/components/coastal-spot-card/CoastalSpotCard.test.tsx)
+and [`CoastalSpotCardGrid.test.tsx`](../src/blocks/CoastalSpotCardGrid.test.tsx).

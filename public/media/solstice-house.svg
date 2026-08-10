@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Solstice Beach House illustration</title>
+  <desc id="desc">Abstract beach house set behind warm dunes at sunset.</desc>
+  <defs>
+    <linearGradient id="solsticeSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6b69f"/>
+      <stop offset=".58" stop-color="#f5d9aa"/>
+      <stop offset="1" stop-color="#87b8b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#solsticeSky)"/>
+  <circle cx="248" cy="212" r="94" fill="#fff1c6" opacity=".86"/>
+  <path d="M0 492c180-109 327-100 493 6 183 116 325 105 707-36v338H0Z" fill="#c9ad72"/>
+  <path d="M0 610c292-111 498-51 680 24 210 87 354 76 520 18v148H0Z" fill="#efdcaa"/>
+  <path d="M552 276h387l92 95v253H496V340Z" fill="#f4eee0"/>
+  <path d="M489 344l254-178 302 205H511Z" fill="#264e53"/>
+  <path d="M583 405h133v219H583ZM782 405h164v109H782Z" fill="#78aaa9"/>
+  <path d="M647 624 536 800h293L716 624Z" fill="#b99a62"/>
+  <g fill="#496f5f">
+    <path d="M86 615c45-128 73-128 92 0Z"/>
+    <path d="M980 625c57-172 89-172 103 0Z"/>
+    <path d="M1042 649c42-124 72-124 87 0Z"/>
+  </g>
+</svg>

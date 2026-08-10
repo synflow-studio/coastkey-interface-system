@@ -1,16 +1,8 @@
-# Layout Contract Examples
+# Supplemental Layout Contract Examples
 
-These examples are simplified public-safe snippets. They are not full product
-source and are not intended to run as a standalone app.
+The runnable [Coastal Spot detail layout](../../src/layouts/CoastalSpotDetailPageLayout.tsx)
+is canonical for the card-to-detail slice.
 
-They show:
-
-- a slot-based Product Page Layout contract;
-- left/main/right composition;
-- runtime assembly passing slot content;
-- layout ownership separated from runtime state.
-
-Files:
-
-- `ProductVendorSectionPageLayout.example.tsx`
-- `RuntimeSlotsAssembly.example.tsx`
+The two files in this directory remain as separate illustrations of a generic
+left/main/right operational layout and runtime-provided slots. They are not
+dependencies of the runnable app.

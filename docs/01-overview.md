@@ -1,39 +1,35 @@
-# 01 - Overview
+# 01 — Overview
 
-CoastKey is presented here as a portfolio technical showcase. The product
-context provides background, but the main focus is interface architecture and
-design engineering.
+This repository turns one representative marketplace journey into an
+inspectable public implementation: a Coastal Spot Card opens a matching detail
+page. The slice is deliberately narrow enough to understand in one sitting and
+complete enough to install, test, build, and review in a browser.
 
-The original work combines three related surfaces:
+## Included behavior
 
-- a portfolio case that explains the design and engineering story;
-- a Live Demo that demonstrates source-backed runtime behavior;
-- a component/reference showcase that inspects the interface system.
+- three fictional coastal-spot fixtures;
+- full-media, no-media, long-content, optional-price, and favorite states;
+- empty, single-item, and multi-item grid composition;
+- direct and in-app navigation to `/spots/:slug`;
+- responsive detail hero, local navigation, overview, amenities, trust signals,
+  offer availability, static location context, and related cards;
+- disabled unavailable offer action without pretending to perform booking;
+- typed boundary between fixture data, adapters, components, and layouts.
 
-This repository shows the architecture behind those surfaces through selected
-documents and simplified examples. It does not contain the full product source,
-private data, deployment setup, or internal process materials.
+## What is source-backed here
 
-## Why This Exists
+The ownership model and component-to-layout flow were derived from an existing
+interface system. The code in this repository is an independent public-safe
+adaptation: it uses fictional fixtures, original illustrations, local routing,
+and no private packages.
 
-The interesting part of CoastKey is not a single page or isolated mockup. The
-case is about building a product interface system that can support marketplace
-flows, operational vendor tools, reusable component contracts, runtime data
-projection, and source-backed validation.
+“Source-backed” describes the reviewed contract and ownership lineage. It does
+not mean that private source, production data, or a full product runtime was
+copied here.
 
-## Main Ideas
+## Reading order
 
-- The product UI is package-owned instead of page-local.
-- Runtime adapters map source-backed data into prepared props.
-- Product components own visual anatomy, states, slots, and token-backed
-  rendering.
-- Product Page Layouts own repeated page grammar and responsive placement.
-- Reference surfaces inspect the same component APIs used by runtime.
-- Validation is selected by changed layer, not treated as one generic command.
-
-## How To Read This Repository
-
-Start with the architecture and runtime flow documents, then inspect the
-layout, component, and validation examples. The examples are intentionally
-small; they demonstrate boundaries and contracts rather than complete product
-behavior.
+Start at [`src/App.tsx`](../src/App.tsx), follow the adapter inputs into the
+card grid, and then inspect the detail layout. The architecture documents explain
+why each responsibility lives where it does; the tests prove key behavioral
+contracts.

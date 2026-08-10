@@ -1,95 +1,58 @@
 # Public Safety Audit
 
-Status: published public portfolio showcase repository.
+Status: local implementation complete; commit, push, and deployment were not
+performed by this task.
 
-Last public-safety review: 2026-07-19.
+Last reviewed: 2026-08-10.
 
-This audit was originally prepared before publication and was updated after
-the initial GitHub push.
+## Reviewed scope
 
-## Created Files
+The repository now contains a standalone Vite, React, and TypeScript
+card-to-detail example; fictional fixtures; original abstract SVG media; tests;
+validation scripts; architecture documentation; and two selected screenshots.
 
-This repository contains:
+The implementation was created in this public repository. No donor `.git`
+history, private package, source-data directory, generated runtime data, or
+production media was copied.
 
-- root orientation files;
-- public-safe architecture docs;
-- simplified examples;
-- publishing checklist;
-- notice;
-- this audit file.
+## Boundary review
 
-## Included Categories
-
-- selected architecture summaries;
-- selected source-pattern examples;
-- public-safe diagrams;
-- high-level validation categories;
-- high-level AI-assisted workflow example;
-- publication checklist.
-
-## Reviewed Public Links
-
-The following public links are intentionally included in the repository and
-were checked during this review:
-
-- CoastKey portfolio case: `https://zemgraphics.ru/cases/coastal-marketplace/`
-- CoastKey Showcase: `https://showcase.zemgraphics.ru/`
-- CoastKey Live Demo: `https://coastkey.zemgraphics.ru/`
-- This public repository: `https://github.com/synflow-studio/coastkey-interface-system`
-
-## Excluded Categories
-
-- private monorepo history;
-- full source data;
-- generated runtime JSON;
-- private media assets;
-- backlog and task queues;
-- prompts, skills, routers, and internal agent instructions;
-- internal methodology docs in full;
-- deployment config and project details;
-- secrets, tokens, keys, and `.env` files;
-- local machine paths;
-- unpublished Figma links;
-- monetization notes;
-- personal notes.
-
-## Checks
-
-| Check | Result |
+| Category | Result |
 | --- | --- |
-| `.git` copied from source | Passed. No source repository history was copied. A new local repository was initialized for this snapshot only. |
-| Remote configured | Passed. The repository now tracks its public GitHub remote. |
-| Secret scan | Passed. `gitleaks detect --no-git --source . --redact --exit-code 1` found no leaks. |
-| Local path scan | Passed. No developer-machine absolute paths or personal path strings were found. |
-| Environment/config scan | Passed. No `.env`, `.env.*`, PEM, key, or token files were found. |
-| Private Figma link scan | Passed. No private Figma URLs, node IDs, or capture IDs were found. |
-| Internal workflow term scan | Review passed. Terms such as prompts, skills, routers, backlog, and task queues appear only in exclusion/boundary statements. |
-| Source-data/generated runtime JSON scan | Passed. No raw source-data folder, generated runtime JSON, runtime split folder, or private media asset was copied. |
-| Public link and placeholder scan | Passed. The root `README.md` carries reviewed public links and no temporary unpublished-link markers. |
-| Public link check | Passed. The reviewed Case, Showcase, Live Demo, and repository links are public and reachable. |
-| Visual media placement | Passed. No visual-media folders or placeholder media docs are included; visual media remains scoped to the portfolio case unless separately approved. |
-| Whitespace/conflict-marker scan | Passed. No trailing whitespace or conflict markers were found. |
-| Working tree status | Passed after publication cleanup. |
+| Dependency closure | Passed. The package has its own manifest and lockfile with no workspace or local-path dependency. |
+| Clean-copy restoration | Passed. A temporary copy without Git history, dependencies, build output, or browser state installed with `--frozen-lockfile` and passed `pnpm verify`. |
+| Fixtures | Passed. All venue names, descriptions, prices, counts, amenities, trust signals, and offers are fictional local values. |
+| Media | Passed. Included illustrations and favicon were created for this example; no production or private media is present. |
+| Runtime boundary | Passed. Product components do not import fixtures or runtime JSON; adapters provide prepared view models. |
+| Backend claims | Passed. The example does not claim auth, payment, booking, map-provider, or deployment readiness. |
+| Local/private references | Passed. The repository guard found no machine path, workspace dependency, private package import, private design-document URL, key material, conflict marker, or internal task path in implementation files. |
+| Selected screenshots | Passed. Images show only fictional local content from this repository. Temporary browser profiles, snapshots, and logs are excluded. |
 
-## Manual Review Items Before Adding Media Or New Public Evidence
+## Executed validation
 
-- Keep visual media in the portfolio case unless a separate publishing
-  decision adds reviewed assets here later.
-- Re-read every example to confirm simplified snippets do not imply a runnable
-  production product.
-- Confirm the Notice language is acceptable for public viewing without granting
-  an open-source or commercial license.
-- Re-run this audit after adding any new public link, media, or example.
+| Evidence level | Check | Result |
+| --- | --- | --- |
+| Executed source-contract | `corepack pnpm typecheck` | Passed. |
+| Executed source-contract | `corepack pnpm test` | Passed: 5 files, 11 tests. |
+| Generated artifact | `corepack pnpm build` | Passed: standalone Vite output generated. |
+| Executed source-contract | `corepack pnpm verify:links` | Passed. |
+| Executed source-contract | `corepack pnpm verify:public-safety` | Passed, including sensitive-filename regression fixtures. |
+| Executed source-contract | `gitleaks detect --no-git --source . --redact --exit-code 1` | Passed: no leaks found. |
+| Executed source-contract | `git diff --check` | Passed. |
+| Rendered behavior | Desktop 1440px, tablet 768px, and mobile 390px overview/detail review | Passed with no horizontal overflow. |
+| Rendered behavior | Card → detail, favorite, local offer selection, direct detail URL | Passed. |
+| Rendered behavior | Landmark and interactive nesting measurement | Passed: one `main`, zero nested interactive controls. |
+| Rendered behavior | Browser console after favicon correction | Passed: 0 errors, 0 warnings. |
+| Live target | Push or deployment | Not run and not claimed. |
 
-## Publication State
+The repository guard is intentionally focused. Before any public update, review
+the full diff and rerun the [publishing checklist](PUBLISHING-CHECKLIST.md).
 
-- GitHub repository was created.
-- Remote was added.
-- Initial public push was performed.
-- Repository is public.
-- No production license was added.
-- No full Live Demo source was copied.
-- No full product package source was copied.
-- No private source data or generated runtime data was copied.
-- The repository is a maintained curated snapshot, not an automatic mirror of
-  the private working monorepo.
+## Intentionally excluded
+
+- production source data and generated runtime JSON;
+- private package code, full product source, and repository history;
+- private media, unpublished design links, capture identifiers, or transfer files;
+- internal prompts, routers, skills, backlogs, session history, or local tool state;
+- auth, payments, booking services, map-provider configuration, deployment, and secrets;
+- raw scanner output and temporary browser artifacts.

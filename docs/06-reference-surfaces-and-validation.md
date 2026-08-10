@@ -1,67 +1,43 @@
-# 06 - Reference Surfaces And Validation
+# 06 — Reference Surfaces and Validation
 
-Reference surfaces are inspection routes for the interface system. They show
-component APIs, layout contracts, state coverage, truth mode, source files, and
-runtime consumers.
+The root route is both a usable miniature catalog and a component-family
+inspection surface. It shows representative source-backed states without a
+second implementation: full media and price, long content without card price,
+media fallback, favorite toggling, empty grid, single card, and full collection.
 
-## Showcase / Reference Model
+Detail routes inspect the corresponding page-layout contract and keep the same
+card implementation for recommendations.
 
-The original project uses a repo-owned Showcase/reference app concept for
-inspection. Storybook is a common format for this type of component-system
-review, but the important idea is the inspection layer itself: source-backed
-routes that make contracts visible and reviewable.
+## Evidence levels
 
-Reference metadata can include:
+| Evidence | Meaning in this repository |
+| --- | --- |
+| Source-declared | TypeScript contracts, owner files, fixtures, docs, and scripts are present. |
+| Executed source-contract | Typecheck, unit/component tests, link checks, and safety checks pass. |
+| Generated artifact | Vite produces a standalone `dist` output from tracked source. |
+| Rendered behavior | A browser pass verifies responsive overview/detail routes and interactions. |
+| Live target | Not claimed by this local repository task; the external public surfaces are separate consumers. |
 
-- route name;
-- source files;
-- runtime consumers;
-- truth mode;
-- contract boundary;
-- validation coverage;
-- Figma/review mode.
+## Commands
 
-## Truth Modes
+```shell
+corepack pnpm typecheck
+corepack pnpm test
+corepack pnpm build
+corepack pnpm verify:links
+corepack pnpm verify:public-safety
+corepack pnpm verify
+```
 
-Useful public-safe vocabulary:
+The tests cover adapter projection, optional values, relationship resolution,
+interactive nesting, favorite behavior, media fallback, empty/single/many grid
+states, direct detail URLs, in-app card-to-detail navigation, and main-landmark
+ownership.
 
-- `source-backed`: renders tracked package/source contracts.
-- `runtime-adapter-backed`: depends on route/session/taxonomy/media/callback
-  wiring.
-- `fixture-only`: useful for inspection, not product runtime proof.
-- `staging-only`: candidate or transitional review lane.
-- `reference-only`: inspection surface, not runtime surface.
-- `diagnostic`: calibration or guardrail surface.
-
-## Responsive Evidence Rule
-
-Reference surfaces should show a real responsive branch rather than shrinking a
-desktop screen into a thumbnail. Desktop, tablet, and mobile evidence are
-separate review states. When the available inspection space cannot support the
-desktop state, the surface should show a clear desktop-space notice and retain
-the appropriate compact evidence below it.
-
-This keeps reference review honest: the documentation shell is not counted as
-product viewport space, and reviewers inspect the same responsive behavior the
-product is intended to use.
-
-## Validation Categories
-
-Validation is selected by touched layer. Public-safe categories include:
-
-- product boundary guard;
-- runtime public-copy audit;
-- icon-slot guard;
-- style supply-chain guard;
-- typecheck;
-- tests;
-- build;
-- diff/whitespace check;
-- secret scan;
-- structural TypeScript audits when ownership or import direction needs
-  evidence.
-
-Raw scanner findings, private paths, environment details, and internal logs are
-not public material.
-
-See [validation examples](../examples/validation/README.md).
+The public-safety scripts include filename-level regression checks and reject
+sensitive environment/registry/key files, local absolute paths, workspace
+dependencies, private package or donor-repository references, private design
+links, key material, conflict markers, unfinished markers, internal task paths,
+and tracked build output. The TypeScript project also includes the retained
+supplemental examples. These checks remain a focused repository guard, not a
+substitute for review before publication.

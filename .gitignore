@@ -1,8 +1,11 @@
-.DS_Store
-.env
-.env.*
 node_modules/
 dist/
-build/
-coverage/
+.playwright-cli/
+.DS_Store
 *.log
+.env*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx

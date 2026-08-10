@@ -1,58 +1,30 @@
-# 04 - Layout Contracts And Slots
+# 04 — Layout Contract
 
-The interface system is not built as a collection of 100+ one-off pages.
-Repeated page structure is captured as Product Page Layouts.
+`CoastalSpotDetailPageLayout` owns repeated detail-page grammar rather than one
+record’s values. Its single view model can render any fixture in this family.
 
-## Product Page Layouts
+## Owned placement
 
-Product Page Layouts own page-level grammar:
+1. media or a deterministic no-media fallback;
+2. title, category, location, and rating in the hero;
+3. sticky local section navigation;
+4. primary content and a desktop decision sidebar;
+5. overview, amenities, and trust-signal groups;
+6. offer cards with offer-level availability;
+7. static public location context;
+8. same-family recommendations.
 
-- structure;
-- content width;
-- rails;
-- gaps;
-- responsive behavior;
-- placement;
-- height contracts;
-- repeated screen-family variants;
-- named slots for flexible composition.
+At narrower widths the content becomes one column, the decision panel returns
+to normal document flow, offer actions expand, and collection grids reduce from
+three to two to one column. The component uses one outer `main` landmark owned by
+the page; the layout itself does not introduce a nested `main`.
 
-Runtime owns selected sections, data, callbacks, permissions, and route/session
-behavior. Product components fill the slots.
+## Runtime slots without a generic slot API
 
-## Slot-Based Composition
+This focused example uses typed fields instead of exposing arbitrary React
+slots. The same architectural rule still applies: runtime supplies content and
+callbacks; the layout supplies placement. If the public slice later needs
+replaceable section bodies, those slots should be added to the layout contract
+rather than assembled page-locally.
 
-Common slot names include:
-
-- `leftRailSlot`
-- `mainPanelSlot`
-- `rightRailSlot`
-- `workspaceGridSlot`
-- `bodySlot`
-- `iconSlot`
-- `actionSlot`
-
-Slots keep layouts reusable while allowing runtime adapters to pass specific
-content, controls, and callbacks.
-
-## Examples
-
-`ProductVendorSectionPageLayout` can provide a left rail, main panel, and
-optional right rail for operational vendor sections such as reservations,
-calendar, or places and experiences.
-
-`ProductVendorWorkspaceLayout` can provide a profile rail, workspace grid, and
-optional right rail without letting a screen file own the repeated workspace
-frame.
-
-`ProductVendorPlacesExperiencesPageLayout` can represent a listing-management
-page with empty, gallery, and focused variants while the runtime owns selected
-object state and callbacks.
-
-## Contract Rule
-
-If a card, badge, data, adapter, copy, or polish task appears to require page
-placement changes, treat it as Product Page Layout work first. Layout
-placement should not move as a side effect of unrelated component changes.
-
-See [layout examples](../examples/layout-contracts/README.md).
+See [`src/layouts/CoastalSpotDetailPageLayout.tsx`](../src/layouts/CoastalSpotDetailPageLayout.tsx).

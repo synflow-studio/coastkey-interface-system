@@ -1,41 +1,24 @@
-# 07 - Figma To Runtime
+# 07 — Design Evidence to Runtime
 
-Figma is design evidence and product-system planning input. It is not runtime
-source truth.
+Design evidence can define anatomy, semantic token intent, responsive states,
+and composition. It does not replace runtime source truth.
 
-## Public-Safe Pipeline
+For this example, design-system decisions land in explicit local owners:
 
-```mermaid
-flowchart LR
-  A["Figma / design evidence"] --> B["Tokens"]
-  B --> C["Component contract"]
-  C --> D["Package owner"]
-  D --> E["Reference surface"]
-  E --> F["Runtime assembly"]
-  F --> G["Validation"]
+```text
+semantic color and spacing -> src/styles/tokens.css
+component anatomy          -> src/components
+collection composition     -> src/blocks
+page grammar               -> src/layouts
+data and session mapping   -> src/adapters and src/App.tsx
 ```
 
-## Transfer Rule
+The color variables use universal semantic names such as surface, content,
+border, action, and overlay. Product- or venue-specific raw color names are not
+part of the component API. Shadows remain effect tokens rather than color
+aliases.
 
-Design transfer output is treated as a workbench. It must be normalized into
-owner layers before final handoff:
-
-- neutral shared mechanics;
-- Product UI Kit;
-- Product Components;
-- Product Component Blocks;
-- Product Page Layouts;
-- runtime adapters and view-models;
-- reference/showcase surfaces;
-- public facades and private internals.
-
-## What Is Not Included
-
-This repository does not include private Figma links, node IDs, plugin prompts,
-raw transfer prompts, or internal transfer matrices.
-
-## Token Alignment
-
-The public idea is simple: design variables and runtime theme should converge
-on the same token source. If a semantic token is missing, it should be added as
-a source-token decision rather than patched locally in a page.
+Temporary transfer output, private design links, node identifiers, plugin state,
+and raw design-workbench files are outside the public boundary. Any later visual
+change should update the actual owner and then be verified against the running
+surface.

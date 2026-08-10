@@ -1,37 +1,18 @@
-# 08 - AI-Assisted Workflow Example
+# 08 — Source-Backed Implementation Method
 
-This document describes a public-safe process pattern. It does not expose
-private prompts, skills, routers, task queues, session history, local tool
-setup, or internal orchestration.
+This public process summary explains how the example was derived without
+publishing private orchestration material.
 
-## Workflow
+1. Classify the donor owner and consumers before selecting code.
+2. Trace actual TypeScript declarations, exports, imports, runtime adapters, and
+   reference consumers with structural tooling.
+3. Identify the smallest representative dependency closure.
+4. Rebuild that closure locally with fictional fixtures and independent assets.
+5. Preserve ownership and behavior contracts instead of copying project-local
+   package paths or application coupling.
+6. Add tests for the important transitions and boundary rules.
+7. Run type, build, documentation, safety, and clean-copy restoration checks.
+8. Review representative desktop and compact routes in a real browser.
 
-```mermaid
-flowchart TD
-  A["Task"] --> B["Layer classification"]
-  B --> C["Owner source inspection"]
-  C --> D["Scoped implementation"]
-  D --> E["Validation"]
-  E --> F["Handoff"]
-  F --> G["Durable docs"]
-```
-
-## Public-Safe Process
-
-1. Define the product or design intent.
-2. Classify the affected layer.
-3. Inspect owner docs and owner source.
-4. Identify public/private boundaries.
-5. Implement or document the smallest safe slice.
-6. Run validation selected by the changed layer.
-7. Hand off with changed files, affected consumers, checks, and open review
-   items.
-8. Promote durable decisions into the correct owner docs.
-
-## Human / AI Collaboration
-
-The human owns product direction, visual judgment, acceptance, and final QA.
-AI assistance can help inspect source, map owner layers, draft scoped changes,
-summarize validation, and prepare handoff notes.
-
-The work remains source-backed and human-directed.
+The human retains product direction, acceptance, publication judgment, and the
+decision to commit or push. The implementation task does not publish itself.

@@ -26,7 +26,7 @@ export function ProductVendorSectionPageLayout({
       className="ck-layout ck-layout--vendor-section"
     >
       <aside className="ck-layout__left-rail">{leftRailSlot}</aside>
-      <main className="ck-layout__main-panel">{mainPanelSlot}</main>
+      <div className="ck-layout__main-panel">{mainPanelSlot}</div>
       {rightRailSlot ? (
         <aside className="ck-layout__right-rail">{rightRailSlot}</aside>
       ) : null}

@@ -1,9 +1,8 @@
-# Runtime Adapter Examples
+# Supplemental Runtime Adapter Example
 
-These examples show how runtime data can be mapped into component props without
-letting product components import source data directly.
+The runnable card and detail adapters in [`src/adapters`](../../src/adapters)
+are canonical for this repository. They map the actual public fixtures used by
+the app and are covered by tests.
 
-Files:
-
-- `runtime-adapter-to-props.example.ts`
-- `source-backed-view-model.example.ts`
+`source-backed-view-model.example.ts` remains as a separate, non-running example
+of projecting an operational record into display-ready fields.

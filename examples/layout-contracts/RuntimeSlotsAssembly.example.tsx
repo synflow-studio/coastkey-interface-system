@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import type { ReactElement, ReactNode } from "react"
 
 type VendorObject = {
   id: string
@@ -15,23 +15,23 @@ type ProductVendorSectionPageLayoutProps = {
 
 declare function ProductVendorSectionPageLayout(
   props: ProductVendorSectionPageLayoutProps,
-): JSX.Element
+): ReactElement
 
 declare function VendorObjectRail(props: {
   objects: VendorObject[]
   selectedObjectId: string
   onSelectObject: (id: string) => void
-}): JSX.Element
+}): ReactElement
 
 declare function VendorOfferPanel(props: {
   object: VendorObject
   onOpenOffer: (offerId: string) => void
-}): JSX.Element
+}): ReactElement
 
 declare function VendorHelpPanel(props: {
   bodySlot: ReactNode
   actionSlot: ReactNode
-}): JSX.Element
+}): ReactElement
 
 export function RuntimeSlotsAssemblyExample({
   objects,
@@ -46,6 +46,16 @@ export function RuntimeSlotsAssemblyExample({
 }) {
   const selectedObject =
     objects.find((object) => object.id === selectedObjectId) ?? objects[0]
+
+  if (!selectedObject) {
+    return (
+      <ProductVendorSectionPageLayout
+        sectionLabel="Places and experiences"
+        leftRailSlot={<p>No objects are available.</p>}
+        mainPanelSlot={<p>Select or create an object to continue.</p>}
+      />
+    )
+  }
 
   return (
     <ProductVendorSectionPageLayout
