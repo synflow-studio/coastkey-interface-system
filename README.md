@@ -79,11 +79,11 @@ and the [Public Safety Audit](PUBLIC-SAFETY-AUDIT.md).
 
 Last source-backed review: 2026-08-10.
 
-- [Portfolio case](https://zemgraphics.ru/cases/coastal-marketplace/) — product
+- [Portfolio case](https://zemgraphics.com/cases/coastal-marketplace/) — product
   story and selected visual evidence.
-- [Live Demo](https://coastkey.zemgraphics.ru/) — current public product-runtime
+- [Live Demo](https://coastkey.zemgraphics.com/) — current public product-runtime
   behavior; it is not imported by this example.
-- [Showcase](https://showcase.zemgraphics.ru/) — current public component and
+- [Showcase](https://showcase.zemgraphics.com/) — current public component and
   layout inspection surfaces; it is not a dependency of this example.
 
 The implementation contains original public-safe illustrations and fictional

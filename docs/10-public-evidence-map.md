@@ -15,9 +15,9 @@
 
 | Surface | Public evidence | Relationship to this repository |
 | --- | --- | --- |
-| Portfolio case | [Coastal Marketplace case](https://zemgraphics.ru/cases/coastal-marketplace/) | Product story and selected visual evidence |
-| Live Demo | [CoastKey Live Demo](https://coastkey.zemgraphics.ru/) | Separate current runtime consumer; not a dependency |
-| Showcase | [CoastKey Showcase](https://showcase.zemgraphics.ru/) | Separate reference and inspection consumer; not a dependency |
+| Portfolio case | [Coastal Marketplace case](https://zemgraphics.com/cases/coastal-marketplace/) | Product story and selected visual evidence |
+| Live Demo | [CoastKey Live Demo](https://coastkey.zemgraphics.com/) | Separate current runtime consumer; not a dependency |
+| Showcase | [CoastKey Showcase](https://showcase.zemgraphics.com/) | Separate reference and inspection consumer; not a dependency |
 
 The external sites may evolve independently. Their existence is live-target
 evidence for those surfaces, not proof that this local example’s current source
