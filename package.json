@@ -4,18 +4,18 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
-  "packageManager": "pnpm@10.31.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "preview": "vite preview --host 127.0.0.1",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "build": "vite build",
+    "dev": "node scripts/check-runtime.mjs && vite --host 127.0.0.1",
+    "preview": "node scripts/check-runtime.mjs && vite preview --host 127.0.0.1",
+    "typecheck": "node scripts/check-runtime.mjs && tsc --noEmit",
+    "test": "node scripts/check-runtime.mjs && vitest run",
+    "build": "node scripts/check-runtime.mjs && vite build",
     "verify:links": "node scripts/verify-links.mjs",
     "verify:public-safety": "node scripts/verify-public-safety-regressions.mjs && node scripts/verify-public-safety.mjs",
-    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm verify:links && pnpm verify:public-safety"
+    "verify": "node scripts/check-runtime.mjs && pnpm typecheck && pnpm test && pnpm build && pnpm verify:links && pnpm verify:public-safety"
   },
   "dependencies": {
     "react": "^19.2.4",
@@ -33,11 +33,5 @@
     "typescript": "5.9.3",
     "vite": "~8.2.4",
     "vitest": "4.1.12"
-  },
-  "pnpm": {
-    "overrides": {
-      "source-map-js@<1.2.2": "1.2.2",
-      "undici@>=7 <7.29.1": "7.29.1"
-    }
   }
 }

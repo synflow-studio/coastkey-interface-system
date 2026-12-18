@@ -17,7 +17,7 @@
 
 ## Validation
 
-- [ ] `corepack pnpm verify` passes on the working copy.
+- [ ] `pnpm verify` passes on the working copy.
 - [ ] A temporary clean copy installs with `--frozen-lockfile` and passes the same verification.
 - [ ] `git diff --check` passes.
 - [ ] Public links and selected screenshots have been manually reviewed.

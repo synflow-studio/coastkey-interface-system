@@ -16,15 +16,25 @@ all run locally.
 
 ## Run it
 
-Requirements: Node `24.22.1` and Corepack.
+Use the exact Node version in `.nvmrc` and the native pnpm release in
+`package.json#packageManager`. Check both executable paths before installation.
+Use the managed Node environment on macOS. Stop if a pin or a tool is missing.
 
 ```shell
-corepack pnpm install --frozen-lockfile
-corepack pnpm verify
-corepack pnpm dev
+nvm use
+node scripts/check-runtime.mjs
+command -v node pnpm
+pnpm install --frozen-lockfile
+pnpm verify
+pnpm dev
 ```
 
 Open `http://127.0.0.1:5173/` after the development server starts.
+
+After a successful build, use `pnpm preview` and the loopback URL it prints
+to inspect production output. Check direct navigation and page reloads.
+Try a clean frozen install in an independent checkout for recovery. Neither
+development nor preview requires deployment credentials.
 
 Useful local routes:
 
@@ -59,7 +69,7 @@ the card contains no nested interactive controls.
 
 ## Validation
 
-`corepack pnpm verify` runs:
+`pnpm verify` runs:
 
 1. strict TypeScript checking;
 2. component, adapter, grid-state, and card-to-detail route tests;
@@ -81,10 +91,8 @@ Last source-backed review: 2026-08-10.
 
 - [Portfolio case](https://zemgraphics.com/cases/coastal-marketplace/) — product
   story and selected visual evidence.
-- [Live Demo](https://coastkey.zemgraphics.com/) — current public product-runtime
-  behavior; it is not imported by this example.
-- [Showcase](https://showcase.zemgraphics.com/) — current public component and
-  layout inspection surfaces; it is not a dependency of this example.
+- [Live Demo](https://coastkey.zemgraphics.com/) — historical product reference; it is not imported by this example.
+- [Showcase](https://showcase.zemgraphics.com/) — historical component reference; it is not a dependency of this example.
 
 The implementation contains original public-safe illustrations and fictional
 fixtures. It excludes production source data, generated runtime data, private

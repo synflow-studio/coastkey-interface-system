@@ -21,12 +21,12 @@ card implementation for recommendations.
 ## Commands
 
 ```shell
-corepack pnpm typecheck
-corepack pnpm test
-corepack pnpm build
-corepack pnpm verify:links
-corepack pnpm verify:public-safety
-corepack pnpm verify
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm verify:links
+pnpm verify:public-safety
+pnpm verify
 ```
 
 The tests cover adapter projection, optional values, relationship resolution,
