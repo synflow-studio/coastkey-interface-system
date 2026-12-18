@@ -16,7 +16,7 @@ all run locally.
 
 ## Run it
 
-Requirements: Node `24.18.0` and Corepack.
+Requirements: Node `24.22.1` and Corepack.
 
 ```shell
 corepack pnpm install --frozen-lockfile
