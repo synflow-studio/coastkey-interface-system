@@ -18,8 +18,8 @@
     "verify": "node scripts/check-runtime.mjs && pnpm typecheck && pnpm test && pnpm build && pnpm verify:links && pnpm verify:public-safety"
   },
   "dependencies": {
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "6.9.1",
@@ -31,7 +31,7 @@
     "@vitejs/plugin-react": "^5.1.1",
     "jsdom": "^29.1.1",
     "typescript": "5.9.3",
-    "vite": "~8.2.4",
+    "vite": "~8.4.4",
     "vitest": "4.1.12"
   }
 }
